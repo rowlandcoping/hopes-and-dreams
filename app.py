@@ -33,6 +33,7 @@ app.config["MAIL_PORT"] = int(os.getenv("MAIL_PORT"))
 app.config["MAIL_USE_SSL"] = os.getenv("MAIL_USE_SSL") == "True"
 app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME")
 app.config["MAIL_PASSWORD"] = os.getenv("MAIL_PASSWORD")
+app.config["MAIL_SENDER"] = os.getenv("MAIL_SENDER")
 mail = Mail(app)
 
 # call MongoDB environment variables
@@ -535,7 +536,7 @@ def password_reset():
             msg = Message()
             msg.subject = "Password Reset"
             msg.recipients = [existing_user["email"]]
-            msg.sender = 'noreply@hopesanddreams.com'
+            msg.sender = app.config["MAIL_SENDER"]
             msg.html = (messageOne + messageTwo + messageThree +
                         messageFour + messageFive)
             try:
@@ -575,7 +576,7 @@ def password_reset_dream(dream_slug):
             msg = Message()
             msg.subject = "Password Reset"
             msg.recipients = [existing_user["email"]]
-            msg.sender = 'noreply@hopesanddreams.com'
+            msg.sender = app.config["MAIL_SENDER"]
             msg.html = (
                 messageOne + messageTwo + messageThree +
                 messageFour + messageFive)
