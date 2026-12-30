@@ -609,7 +609,7 @@ Please find all testing documentation [HERE](TESTING.md).
 
 ### Current Deployment
 
-Hopes and Dreams can currently be found [HERE](https://hopes.cookery-corner.co.uk).  It is presently deployed in a containerised setup running on a VPS using Docker, Nginx and a local instance of Mongo, and sends its password reset e-mails through my own Postfix mail server.  Although this repository has accordingly been updated to contain a docker-compose.yml file and Dockerfile with that deployment in mind, the below steps SHOULD still work, although I have not tested them.  The only provisos are:
+Hopes and Dreams can currently be found [HERE](https://hopes.cookery-corner.co.uk).  It is presently deployed in a containerised setup running on a VPS using Docker, Nginx and a local instance of Mongo.  Password reset e-mails are now sent through the server's own mail relay, rather than the Gmail account described below.  Although this repository has accordingly been updated to contain a docker-compose.yml file and Dockerfile with that deployment in mind, the below steps SHOULD still work, although I have not tested them.  The only provisos are:
 
  - a runtime.txt file will need to be created to tell Heroku the correct Python version (ie python-3.10.12, although it will likely work just fine with newer versions).
  - the project is now configured to use a .env file and the 'os.getenv' syntax.
@@ -673,7 +673,7 @@ This project hosts all images on Cloudinary.  In order to do the same you will n
 
  Creating an email for the password reset functionality:
 
-For the original deployment I used gmail to set up an account through which all password reset e-mails are sent.
+For this project I used gmail to set up an account through which all password reset e-mails are sent.
 
  - Set up a gmail account [HERE](https://gmail.com)
  - Once in gmail I set up a specific app password so that the app can connect to it via SMTP.  Find details of this [HERE](https://support.google.com/mail/answer/185833?hl=en-GB).  Keep in mind this app password resets if you change the password of the gmail account!
@@ -830,7 +830,7 @@ Python validation: CI Python Linter.\
 Framework: Flask.\
 Image Hosting: Cloudinary.\
 DBMS: MongoDB Atlas.\
-SMTP Mail Server: Postfix (originally Gmail).\
+SMTP Mail Server: Gmail.\
 Languages: HTML, CSS, JavaScript, Python, PyMongo, Jinja2.\
 Development Environment: VS Code on Linux.\
 Wireframes: Balsamiq.\
